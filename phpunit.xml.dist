@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.0/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         failOnRisky="true"
+         failOnWarning="true">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+            <exclude>tests/Unit/Provider</exclude>
+        </testsuite>
+        <testsuite name="Providers">
+            <directory>tests/Unit/Provider</directory>
+            <exclude>tests/Unit/Provider/Support</exclude>
+        </testsuite>
+        <testsuite name="Support">
+            <directory>tests/Unit/Provider/Support</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">src</directory>
+        </include>
+        <exclude>
+            <file>src/functions.php</file>
+        </exclude>
+    </source>
+</phpunit>
